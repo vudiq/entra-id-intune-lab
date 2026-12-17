@@ -1,50 +1,79 @@
-# Conditional Access
+# Microsoft Entra ID – Conditional Access
 
-## Overview
+## 1. Overview
 
-Microsoft Entra Conditional Access is used to enforce access controls based on identity, device state, location, applications and other configured conditions.
+This section documents the Conditional Access policies implemented in my Microsoft Entra ID lab environment.
 
-This section documents the Conditional Access policies implemented in this lab.
+The objective is to demonstrate identity-based access security through Multi-Factor Authentication (MFA) and geographical access restrictions.
 
-## Objectives
+## 2. Project Objectives
 
-- Understand Conditional Access policy configuration.
-- Apply identity-based access controls.
-- Explore Multi-Factor Authentication (MFA) requirements.
-- Integrate device compliance into access decisions.
-- Understand the relationship between Entra ID and Intune.
+- Configure Conditional Access policies.
+- Enforce Multi-Factor Authentication.
+- Restrict access based on geographical location.
+- Strengthen identity security.
+- Understand Conditional Access policy evaluation.
 
-## Configuration
+## 3. Implemented Security Policies
 
-Policies configured in this environment:
-
-| Policy | Purpose | Status |
+| Policy | Configuration | Status |
 |---|---|---|
-| To be documented | To be documented | To be documented |
+| MFA enforcement | Require MFA | Enabled |
+| Geographical restriction | Allow access from Bulgaria | Enabled |
+| Device compliance | Not required | Not configured |
 
-## Access Controls
+## 4. Policy Details
 
-The configured policies may include:
+### 4.1 Multi-Factor Authentication
 
-- Require Multi-Factor Authentication.
-- Require compliant devices.
-- Block or restrict access based on configured conditions.
+Conditional Access is configured to require MFA.
 
-Only controls actually configured in the environment should be documented.
+This provides an additional authentication layer and helps protect organizational identities against compromised credentials.
 
-## Screenshots
+### 4.2 Geographical Access Restriction
 
-Screenshots are stored in:
+A geographical Conditional Access policy has been configured to allow access only from Bulgaria.
+
+The policy uses location-based conditions to restrict access based on the detected sign-in location.
+
+**Security objective:**
+- Allow access from Bulgaria.
+- Restrict access from locations outside Bulgaria.
+
+Location-based access controls are not absolute protection because location detection can be affected by VPNs, proxies and IP address accuracy.
+
+### 4.3 Device Compliance
+
+A compliant-device requirement has not yet been implemented.
+
+This is identified as a future integration opportunity between Microsoft Entra ID Conditional Access and Microsoft Intune.
+
+## 5. Security Considerations
+
+- Apply least-privilege access principles.
+- Maintain emergency access accounts with appropriate exclusions.
+- Review geographical policy exclusions.
+- Test policy changes before broad enforcement.
+- Monitor sign-in logs and Conditional Access results.
+- Consider VPN and trusted-location scenarios.
+
+## 6. Screenshots
+
+Screenshots documenting the configuration are stored in:
 
 `../../screenshots/integration/`
 
-## Security Considerations
+## 7. Learning Outcomes
 
-- Apply least-privilege principles.
-- Exclude emergency access accounts where appropriate.
-- Test policies using report-only mode before enforcement.
-- Validate policy behavior before broad deployment.
+- Microsoft Entra Conditional Access administration.
+- MFA enforcement.
+- Geographical access restrictions.
+- Identity-based security controls.
+- Access policy evaluation and monitoring.
 
-## Results
+## 8. Future Improvements
 
-To be completed with observations and validation results from the lab.
+- Implement Intune device compliance policies.
+- Integrate device compliance with Conditional Access.
+- Validate geographical restrictions using test scenarios.
+- Review sign-in logs and policy evaluation results.

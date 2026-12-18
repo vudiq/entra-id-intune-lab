@@ -2,17 +2,17 @@
 
 ## 1. Overview
 
-This section documents the device compliance policies configured in my Microsoft Intune lab.
+This section documents the Windows device compliance policies configured in my Microsoft Intune lab environment.
 
-Compliance policies evaluate whether managed Windows devices meet defined organizational security requirements.
+The policies evaluate whether managed Windows devices meet defined organizational security requirements.
 
 ## 2. Objectives
 
 - Configure Windows device compliance policies.
-- Define endpoint security requirements.
+- Enforce endpoint security requirements.
 - Monitor device compliance status.
-- Understand compliant and noncompliant device states.
-- Explore integration with Microsoft Entra Conditional Access.
+- Apply group-based policy assignments.
+- Understand the relationship between Intune and Microsoft Entra ID.
 
 ## 3. Environment
 
@@ -20,33 +20,57 @@ Compliance policies evaluate whether managed Windows devices meet defined organi
 |---|---|
 | Device management | Microsoft Intune |
 | Operating system | Windows 10/11 |
-| Enrollment | Windows Autopilot |
-| Identity | Microsoft Entra ID |
+| Enrollment method | Windows Autopilot |
+| Identity provider | Microsoft Entra ID |
+| Policy assignment | Security group |
+| Device status | Compliant |
 
-## 4. Policy Configuration
+## 4. Implemented Compliance Requirements
 
-Specific policy settings will be documented based on the implemented configuration.
+| Requirement | Configuration |
+|---|---|
+| Firewall | Required |
+| Antivirus | Required |
+| Microsoft Defender | Configured requirement |
+| Additional requirements | Configured; details to be documented |
 
-## 5. Compliance Results
+## 5. Policy Assignment
 
-Device compliance results will be documented using screenshots from the Intune admin center.
+The compliance policy is assigned through a security group.
 
-## 6. Screenshots
+This enables centralized management and allows compliance requirements to be applied to targeted users or devices.
 
-Stored in:
+## 6. Compliance Results
+
+The enrolled Windows device currently reports a compliant status in Microsoft Intune.
+
+This demonstrates successful evaluation against the assigned compliance policy.
+
+## 7. Screenshots
+
+Screenshots are stored in:
 
 `../../screenshots/intune/`
 
-## 7. Learning Outcomes
+Recommended evidence:
+
+- Compliance policy overview.
+- Compliance policy settings.
+- Group assignment.
+- Device compliance status.
+
+## 8. Learning Outcomes
 
 - Intune compliance policy administration.
-- Endpoint security configuration.
+- Windows endpoint security.
+- Firewall and antivirus compliance.
+- Microsoft Defender integration.
+- Group-based policy assignment.
 - Device compliance monitoring.
-- Understanding compliance evaluation.
-- Entra ID and Intune integration.
 
-## 8. Future Improvements
+## 9. Future Improvements
 
-- Integrate compliance requirements with Conditional Access.
-- Test compliant and noncompliant device scenarios.
-- Document remediation procedures.
+- Document additional compliance requirements.
+- Integrate device compliance with Conditional Access.
+- Test noncompliant device scenarios.
+- Document remediation and compliance reporting.

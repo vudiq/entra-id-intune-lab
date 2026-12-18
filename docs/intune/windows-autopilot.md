@@ -37,6 +37,9 @@ The lab includes:
 - Microsoft Entra ID join.
 - Microsoft Intune enrollment.
 - Successful device deployment.
+- Device compliance evaluation.
+- Configuration profile deployment.
+- Conditional Access integration with device compliance.
 
 ## 5. Screenshots
 
@@ -50,6 +53,7 @@ Recommended evidence:
 - Deployment profile configuration.
 - Enrollment Status Page.
 - Successfully enrolled Windows device.
+- Device visibility in Microsoft Entra ID and Intune.
 
 ## 6. Learning Outcomes
 
@@ -58,10 +62,13 @@ Recommended evidence:
 - Microsoft Entra join.
 - Intune device enrollment.
 - Cloud-based endpoint management.
+- Device compliance evaluation.
+- Configuration profile deployment.
+- Integration with Conditional Access.
 
 ## 7. Future Improvements
 
-- Document compliance policy evaluation.
-- Validate configuration profile deployment.
 - Explore application deployment during provisioning.
-- Integrate device compliance with Conditional Access.
+- Document the Autopilot provisioning process in greater detail.
+- Validate successful Conditional Access access from a compliant device.
+- Test deployment with additional Windows devices.

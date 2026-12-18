@@ -59,3 +59,60 @@ Intune compliance policies evaluate Windows endpoint security requirements.
 ## 7. Conclusion
 
 This lab demonstrates practical experience with Microsoft cloud identity management, automated Windows provisioning, endpoint configuration, device compliance and identity-based security.
+
+## Conditional Access Device Compliance Enforcement
+
+### Overview
+
+A Conditional Access policy was configured to require devices to be marked as compliant by Microsoft Intune before granting access to cloud resources.
+
+The policy was initially tested in **Report-only** mode and subsequently enabled for controlled testing with a dedicated test account.
+
+### Policy Configuration
+
+- **Policy name:** CA - Require Intune Compliant Device - Test
+- **Users:** Dedicated test account
+- **Target resources:** All cloud apps
+- **Grant control:** Require device to be marked as compliant
+- **Policy state:** Enabled
+
+### Validation and Testing
+
+Two scenarios were tested to validate device-based access control.
+
+#### Test 1 – Compliant Device
+
+A Windows device enrolled in Microsoft Intune and successfully evaluated as compliant was used for testing.
+
+Expected outcome: Access is permitted when the device satisfies the Conditional Access requirements.
+
+#### Test 2 – Noncompliant / Unmanaged Device
+
+A separate sign-in attempt was performed using the test account from a device that was not managed or marked as compliant in Intune.
+
+**Result:** Access was blocked.
+
+The Entra ID sign-in logs confirmed that the policy `CA - Require Intune Compliant Device - Test` evaluated the sign-in and returned a failure.
+
+### Results
+
+The testing demonstrated that Microsoft Entra Conditional Access can use Microsoft Intune device compliance status as an access control requirement.
+
+The policy successfully blocked access attempts from an unmanaged/noncompliant device.
+
+### Evidence
+
+Screenshots documenting the configuration and test results are available in:
+
+`screenshots/integration/`
+
+### Security Benefits
+
+- Enforces device-based access control.
+- Prevents access from unmanaged or noncompliant devices when the policy applies.
+- Integrates Microsoft Entra ID Conditional Access with Microsoft Intune compliance evaluation.
+- Strengthens organizational endpoint security.
+
+### Notes
+
+This implementation was validated using a dedicated test account. The policy scope should be reviewed before broader deployment, with emergency access accounts appropriately excluded and tested.

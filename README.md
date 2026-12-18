@@ -101,7 +101,15 @@ Profiles are assigned through a security group and have been successfully deploy
 
 Documentation: [Configuration Profiles](docs/intune/configuration-profiles.md)
 
-### 5. Entra ID + Intune Integration
+### 5. Microsoft Intune – Endpoint Security & Application Management
+
+The lab also includes:
+
+- **Microsoft Defender security configurations** – Configured Defender-related endpoint security settings through Intune.
+- **Application deployment** – Configured application deployment and assignments through Intune.
+- **Windows Update rings** – Configured limited and broad update rings to manage Windows update deployment.
+
+### 6. Entra ID + Intune Integration
 
 The lab demonstrates:
 
@@ -118,7 +126,7 @@ Testing confirmed that access from an unmanaged/noncompliant device was blocked 
 
 Documentation: [Integration](docs/integration/entra-intune-integration.md)
 
-### 6. Microsoft Graph PowerShell Automation
+### 7. Microsoft Graph PowerShell Automation
 
 A collection of PowerShell scripts and command examples for Microsoft Entra ID and Microsoft 365 administration.
 
@@ -200,6 +208,9 @@ entra-id-intune-lab/
 - Device compliance policies.
 - Configuration profile deployment.
 - Group-based policy assignment.
+- Microsoft Defender endpoint security configuration.
+- Intune application deployment.
+- Windows Update ring management.
 - Cloud identity and endpoint integration.
 - Microsoft Graph PowerShell administration.
 - User lifecycle automation.
@@ -208,9 +219,7 @@ entra-id-intune-lab/
 
 ## Future Improvements
 
-- Expand Microsoft Defender security configurations.
 - Document Windows Autopilot provisioning in greater detail.
-- Explore application deployment through Intune.
 - Expand Microsoft Graph automation.
 - Add Intune device reporting and compliance export scripts.
 - Expand monitoring and reporting.

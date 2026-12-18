@@ -34,6 +34,8 @@ The policies evaluate whether managed Windows devices meet defined organizationa
 | Microsoft Defender | Configured requirement |
 | Additional requirements | Configured; details to be documented |
 
+The compliance policy evaluates the enrolled Windows device against the configured requirements.
+
 ## 5. Policy Assignment
 
 The compliance policy is assigned through a security group.
@@ -45,6 +47,10 @@ This enables centralized management and allows compliance requirements to be app
 The enrolled Windows device currently reports a compliant status in Microsoft Intune.
 
 This demonstrates successful evaluation against the assigned compliance policy.
+
+The device compliance status is also used by a Microsoft Entra Conditional Access policy configured for a dedicated test account.
+
+Testing confirmed that access from an unmanaged/noncompliant device was blocked by the Conditional Access policy.
 
 ## 7. Screenshots
 
@@ -67,10 +73,11 @@ Recommended evidence:
 - Microsoft Defender integration.
 - Group-based policy assignment.
 - Device compliance monitoring.
+- Conditional Access integration.
 
 ## 9. Future Improvements
 
 - Document additional compliance requirements.
-- Integrate device compliance with Conditional Access.
-- Test noncompliant device scenarios.
+- Validate successful Conditional Access access from a compliant device.
+- Test additional noncompliant device scenarios.
 - Document remediation and compliance reporting.

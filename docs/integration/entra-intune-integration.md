@@ -29,16 +29,17 @@ The lab demonstrates:
 - Centralized Windows configuration.
 - Conditional Access MFA enforcement.
 - Geographical access restrictions.
+- Conditional Access enforcement based on Intune device compliance.
 
 ## 4. Security Configuration
 
-Conditional Access currently includes:
+Conditional Access includes:
 
 - MFA enforcement.
 - Geographical access restriction allowing Bulgaria.
-- Device compliance requirement not yet configured.
+- Device compliance requirement for a dedicated test account.
 
-Intune compliance policies evaluate Windows endpoint security requirements.
+Intune compliance policies evaluate Windows endpoint security requirements. Conditional Access uses the device compliance state as an access control requirement.
 
 ## 5. Current Results
 
@@ -47,20 +48,21 @@ Intune compliance policies evaluate Windows endpoint security requirements.
 - Device enrolled into Microsoft Intune.
 - Device reports compliant status.
 - Configuration profiles successfully deployed.
+- Conditional Access policy enabled to require a compliant device.
+- Unmanaged/noncompliant device access successfully blocked during testing.
 
 ## 6. Future Improvements
 
-- Require compliant devices through Conditional Access.
-- Test access from compliant and noncompliant devices.
-- Validate Conditional Access sign-in results.
+- Validate successful access from a compliant device.
 - Expand endpoint security monitoring.
 - Document the complete device provisioning lifecycle.
+- Review Conditional Access policy scope before any broader deployment.
 
 ## 7. Conclusion
 
 This lab demonstrates practical experience with Microsoft cloud identity management, automated Windows provisioning, endpoint configuration, device compliance and identity-based security.
 
-## Conditional Access Device Compliance Enforcement
+## 8. Conditional Access Device Compliance Enforcement
 
 ### Overview
 
@@ -78,21 +80,23 @@ The policy was initially tested in **Report-only** mode and subsequently enabled
 
 ### Validation and Testing
 
-Two scenarios were tested to validate device-based access control.
+The policy was tested using a dedicated test account.
 
 #### Test 1 – Compliant Device
 
-A Windows device enrolled in Microsoft Intune and successfully evaluated as compliant was used for testing.
+The Windows device enrolled in Microsoft Intune successfully reported compliant status.
 
-Expected outcome: Access is permitted when the device satisfies the Conditional Access requirements.
+A successful Conditional Access sign-in from this compliant device has not yet been confirmed as part of this test.
+
+**Status:** Further validation required.
 
 #### Test 2 – Noncompliant / Unmanaged Device
 
-A separate sign-in attempt was performed using the test account from a device that was not managed or marked as compliant in Intune.
+A sign-in attempt was performed using the test account from a device that was not managed or marked as compliant in Intune.
 
 **Result:** Access was blocked.
 
-The Entra ID sign-in logs confirmed that the policy `CA - Require Intune Compliant Device - Test` evaluated the sign-in and returned a failure.
+The Microsoft Entra ID sign-in logs confirmed that the policy `CA - Require Intune Compliant Device - Test` evaluated the sign-in and returned a failure.
 
 ### Results
 
@@ -116,3 +120,4 @@ Screenshots documenting the configuration and test results are available in:
 ### Notes
 
 This implementation was validated using a dedicated test account. The policy scope should be reviewed before broader deployment, with emergency access accounts appropriately excluded and tested.
+

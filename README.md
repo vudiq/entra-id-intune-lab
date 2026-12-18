@@ -1,93 +1,188 @@
 # Microsoft Entra ID & Microsoft Intune Lab
 
+[![Microsoft Entra ID](https://img.shields.io/badge/Microsoft-Entra%20ID-0078D4?logo=microsoft)](https://www.microsoft.com/security/business/microsoft-entra-id)
+[![Microsoft Intune](https://img.shields.io/badge/Microsoft-Intune-5E5E5E?logo=microsoft)](https://www.microsoft.com/en-us/security/business/microsoft-intune)
+[![Windows](https://img.shields.io/badge/OS-Windows%2010%2F11-0078D4?logo=windows)](https://www.microsoft.com/windows)
+
+A hands-on Microsoft cloud administration lab demonstrating identity management, endpoint management, Windows Autopilot, device compliance and Conditional Access.
+
 ## Project Overview
 
-This project documents a hands-on Microsoft Entra ID and Microsoft Intune environment, focusing on identity management, endpoint management, device security, and cloud-based administration.
+This project documents the implementation of a Microsoft Entra ID and Microsoft Intune environment.
 
-The objective is to demonstrate how Microsoft Entra ID and Microsoft Intune work together to manage users, secure identities, configure devices, and enforce organizational security policies.
+The lab focuses on managing identities, deploying Windows devices, applying endpoint security configurations and enforcing identity-based access controls.
 
-## Project Objectives
+The goal is to demonstrate practical Microsoft cloud administration skills through real configurations, screenshots and technical documentation.
 
-- Configure and manage identities using Microsoft Entra ID.
-- Organize users and groups for centralized administration.
-- Manage and monitor devices using Microsoft Intune.
-- Configure device compliance and configuration policies.
-- Explore the integration between Microsoft Entra ID and Intune.
-- Understand how identity and device security contribute to Zero Trust.
-
-## Technologies Used
+## Technologies & Tools
 
 | Technology | Purpose |
 |---|---|
 | Microsoft Entra ID | Identity and access management |
-| Microsoft Intune | Endpoint and device management |
-| Microsoft 365 | Cloud administration environment |
-| Conditional Access | Access control and security |
-| Windows 11 | Managed endpoint |
+| Microsoft Intune | Endpoint management |
+| Windows Autopilot | Automated Windows provisioning |
+| Conditional Access | Identity-based access security |
+| MFA | Multi-factor authentication |
+| Windows 10/11 | Managed endpoint operating system |
+| GitHub | Project documentation and version control |
 
-## Project Structure
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Windows Autopilot"] --> B["Microsoft Entra ID Join"]
+    B --> C["Microsoft Intune Enrollment"]
+    C --> D["Managed Windows Device"]
+
+    D --> E["Compliance Policies"]
+    D --> F["Configuration Profiles"]
+    E --> G["Compliant Device"]
+
+    H["Microsoft Entra ID"] --> I["Conditional Access"]
+    I --> J["MFA Enforcement"]
+    I --> K["Bulgaria Location Restriction"]
+
+    B -.-> H
+    G -. "Future: require compliant device" .-> I
+```
+
+See [Architecture Documentation](docs/architecture/architecture.md).
+
+## Implemented Features
+
+### 1. Microsoft Entra ID
+
+- Identity and access management.
+- Security group management.
+- Conditional Access policies.
+- MFA enforcement.
+- Geographical access restriction allowing Bulgaria.
+
+Documentation: [Entra ID](docs/entra-id/)
+
+### 2. Windows Autopilot
+
+- Windows Autopilot configuration.
+- Deployment profile assignment.
+- Successful Windows device deployment.
+- Microsoft Entra ID join.
+- Microsoft Intune enrollment.
+
+Documentation: [Windows Autopilot](docs/intune/windows-autopilot.md)
+
+### 3. Microsoft Intune – Compliance
+
+Implemented compliance requirements include:
+
+- Windows Firewall.
+- Antivirus.
+- Microsoft Defender.
+
+The enrolled Windows device currently reports compliant status.
+
+Documentation: [Compliance Policies](docs/intune/compliance-policies.md)
+
+### 4. Microsoft Intune – Configuration Profiles
+
+Configuration areas include:
+
+- Windows Update.
+- Windows Firewall.
+- Microsoft Defender.
+- Windows security settings.
+- Password settings.
+- Additional device configurations.
+
+Profiles are assigned through a security group and have been successfully deployed.
+
+Documentation: [Configuration Profiles](docs/intune/configuration-profiles.md)
+
+### 5. Entra ID + Intune Integration
+
+The lab demonstrates:
+
+- Device visibility in Microsoft Entra ID.
+- Device visibility in Microsoft Intune.
+- Successful Intune synchronization.
+- Microsoft Entra joined Windows device.
+- Intune compliance evaluation.
+- Identity-based Conditional Access policies.
+
+**Current limitation:** Conditional Access does not yet require Intune-compliant devices. This is identified as a future improvement.
+
+Documentation: [Integration](docs/integration/entra-intune-integration.md)
+
+## Screenshots & Evidence
+
+Screenshots documenting the configurations and deployment results are available in:
+
+| Category | Location |
+|---|---|
+| Entra ID | [screenshots/entra-id](screenshots/entra-id/) |
+| Intune | [screenshots/intune](screenshots/intune/) |
+| Integration | [screenshots/integration](screenshots/integration/) |
+
+## Repository Structure
 
 ```text
 entra-id-intune-lab/
+│
 ├── README.md
+│
 ├── docs/
 │   ├── architecture/
+│   │   └── architecture.md
+│   │
 │   ├── entra-id/
+│   │   └── conditional-access.md
+│   │
 │   ├── intune/
+│   │   ├── windows-autopilot.md
+│   │   ├── compliance-policies.md
+│   │   └── configuration-profiles.md
+│   │
 │   └── integration/
+│       └── entra-intune-integration.md
+│
 ├── screenshots/
 │   ├── entra-id/
 │   ├── intune/
 │   └── integration/
+│
 └── scripts/
 ```
 
-## Microsoft Entra ID
+## Skills Demonstrated
 
-This section documents identity management and configuration.
+- Microsoft Entra ID administration.
+- Conditional Access configuration.
+- MFA implementation.
+- Windows Autopilot deployment.
+- Microsoft Entra join.
+- Microsoft Intune device enrollment.
+- Windows endpoint management.
+- Device compliance policies.
+- Configuration profile deployment.
+- Group-based policy assignment.
+- Cloud identity and endpoint integration.
+- Technical documentation using GitHub.
 
-Planned documentation:
-- Tenant overview
-- User management
-- Security groups
-- Group membership
-- Identity administration
+## Future Improvements
 
-## Microsoft Intune
-
-This section documents endpoint management and configuration.
-
-Planned documentation:
-- Intune environment overview
-- Device enrollment
-- Managed devices
-- Compliance policies
-- Configuration profiles
-- Application management
-
-## Entra ID & Intune Integration
-
-This section explores how Microsoft Entra ID and Intune work together.
-
-Planned documentation:
-- Device identity
-- Device compliance
-- Conditional Access
-- Identity-based access control
-- Zero Trust principles
-
-## Screenshots
-
-Configuration screenshots are available in the [`screenshots/`](screenshots/) directory.
-
-## Learning Outcomes
-
-This project demonstrates practical experience with cloud identity management, endpoint administration, device compliance, and Microsoft security technologies.
+- Require compliant devices through Conditional Access.
+- Test access using compliant and noncompliant devices.
+- Expand Microsoft Defender security configurations.
+- Document Windows Autopilot provisioning in greater detail.
+- Explore application deployment through Intune.
+- Add PowerShell automation for endpoint administration.
+- Expand monitoring and reporting.
 
 ## Disclaimer
 
-This is a personal learning and demonstration project. 
+This is a personal learning and demonstration project. Screenshots and documentation should be sanitized to remove sensitive tenant, user and device information.
 
 ---
 
-**Author:** [GitHub Profile](https://github.com/vudiq)
+**Author:** [vudiq](https://github.com/vudiq)
+
+**Repository:** [entra-id-intune-lab](https://github.com/vudiq/entra-id-intune-lab)

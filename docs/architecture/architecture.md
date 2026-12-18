@@ -20,15 +20,17 @@ flowchart TB
 
     I --> J["MFA Enforcement"]
     I --> K["Geographical Restriction: Bulgaria"]
+    I --> L["Require Compliant Device"]
 
     B -. "Device identity" .-> H
-    G -. "Potential future integration" .-> I
+    G -. "Compliance status" .-> L
 
     style A fill:#dbeafe,stroke:#2563eb,color:#111827
     style H fill:#dbeafe,stroke:#2563eb,color:#111827
     style C fill:#d1fae5,stroke:#059669,color:#111827
     style E fill:#fef3c7,stroke:#d97706,color:#111827
     style I fill:#ede9fe,stroke:#7c3aed,color:#111827
+    style L fill:#d1fae5,stroke:#059669,color:#111827
 ```
 
 ## Implemented Components
@@ -41,6 +43,7 @@ flowchart TB
 | Compliance policies | Evaluate endpoint security |
 | Configuration profiles | Apply Windows configurations |
 | Conditional Access | Enforce identity-based access controls |
+| Device compliance enforcement | Require compliant devices for access |
 
 ## Current Integration Status
 
@@ -52,5 +55,8 @@ flowchart TB
 - Device compliance evaluation successful.
 - Conditional Access MFA enforcement enabled.
 - Geographical access restriction configured for Bulgaria.
+- Conditional Access policy configured to require a compliant device.
+- Unmanaged/noncompliant device access successfully blocked during testing.
 
-**Future improvement:** Integrate the Intune compliance state into Conditional Access by requiring compliant devices for selected access scenarios.
+The compliant-device Conditional Access policy was tested using a dedicated test user. Sign-in logs confirmed that the policy was applied and access was blocked for the noncompliant device.
+

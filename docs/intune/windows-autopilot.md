@@ -2,16 +2,17 @@
 
 ## 1. Overview
 
-Windows Autopilot is used to automate Windows device provisioning and enrollment into Microsoft Intune.
+This section documents the implementation of Windows Autopilot for automated Windows device provisioning and enrollment into Microsoft Intune.
 
-This section documents the Windows Autopilot configuration implemented in my lab environment.
+A successful Autopilot deployment was completed using Microsoft Entra join.
 
 ## 2. Objectives
 
-- Understand Windows Autopilot provisioning.
-- Configure device enrollment.
-- Automate Windows device setup.
-- Enroll Windows devices into Microsoft Intune.
+- Configure Windows Autopilot.
+- Assign an Autopilot deployment profile.
+- Automate Windows device provisioning.
+- Join Windows devices to Microsoft Entra ID.
+- Enroll devices into Microsoft Intune.
 - Establish centralized endpoint management.
 
 ## 3. Environment
@@ -22,36 +23,45 @@ This section documents the Windows Autopilot configuration implemented in my lab
 | Device management | Microsoft Intune |
 | Operating system | Windows 10/11 |
 | Enrollment method | Windows Autopilot |
+| Join type | Microsoft Entra joined |
+| Deployment profile | Assigned |
+| Deployment result | Successful |
 
-## 4. Configuration
+## 4. Implementation
 
-The lab uses Windows Autopilot for Windows device enrollment.
+The lab includes:
 
-The following areas are documented:
+- Windows Autopilot device registration.
+- Deployment profile assignment.
+- Automated Windows provisioning.
+- Microsoft Entra ID join.
+- Microsoft Intune enrollment.
+- Successful device deployment.
+
+## 5. Screenshots
+
+Screenshots are stored in:
+
+`../../screenshots/intune/`
+
+Recommended evidence:
 
 - Autopilot device registration.
 - Deployment profile configuration.
 - Enrollment Status Page.
-- Microsoft Entra ID device registration.
-- Intune enrollment and management.
-
-## 5. Screenshots
-
-Screenshots will be stored in:
-
-`../../screenshots/intune/`
+- Successfully enrolled Windows device.
 
 ## 6. Learning Outcomes
 
 - Windows Autopilot administration.
 - Automated Windows provisioning.
-- Intune enrollment workflows.
-- Entra ID device registration.
+- Microsoft Entra join.
+- Intune device enrollment.
 - Cloud-based endpoint management.
 
 ## 7. Future Improvements
 
-- Document the complete provisioning workflow.
-- Validate deployment profile assignments.
-- Verify device compliance after enrollment.
-- Explore automated application deployment.
+- Document compliance policy evaluation.
+- Validate configuration profile deployment.
+- Explore application deployment during provisioning.
+- Integrate device compliance with Conditional Access.

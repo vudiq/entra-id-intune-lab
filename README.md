@@ -167,6 +167,22 @@ entra-id-intune-lab/
 - Cloud identity and endpoint integration.
 - Technical documentation using GitHub.
 
+Microsoft Graph PowerShell Automation
+
+A collection of PowerShell scripts and command examples for Microsoft Entra ID and Microsoft 365 administration.
+
+Topics include:
+
+Bulk and individual user lifecycle management.
+
+Microsoft 365 group management.
+
+License assignment and management.
+
+Microsoft Graph SDK installation and authentication.
+
+Explore the Microsoft Graph PowerShell Automation directory.
+
 ## Future Improvements
 
 - Require compliant devices through Conditional Access.

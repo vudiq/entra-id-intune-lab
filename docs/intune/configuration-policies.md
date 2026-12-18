@@ -13,6 +13,7 @@ Configuration profiles provide centralized management of Windows settings, endpo
 - Manage Windows Update policies.
 - Apply centralized password and security settings.
 - Monitor configuration deployment.
+- Understand group-based configuration management.
 
 ## 3. Environment
 
@@ -43,6 +44,8 @@ Configuration profiles are assigned through a security group.
 
 The configured profiles have been successfully deployed according to the observed Intune deployment status.
 
+This demonstrates centralized configuration management and group-based assignment of Windows endpoint settings.
+
 ## 6. Screenshots
 
 Screenshots are stored in:
@@ -66,6 +69,7 @@ Recommended evidence:
 - Microsoft Defender configuration.
 - Group-based policy assignment.
 - Configuration deployment monitoring.
+- Centralized Windows device management.
 
 ## 8. Future Improvements
 
@@ -73,3 +77,4 @@ Recommended evidence:
 - Investigate configuration conflicts.
 - Expand endpoint security baselines.
 - Validate configuration on additional Windows devices.
+- Document configuration changes and their impact on device security.

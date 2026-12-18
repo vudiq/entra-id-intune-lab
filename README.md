@@ -3,16 +3,17 @@
 [![Microsoft Entra ID](https://img.shields.io/badge/Microsoft-Entra%20ID-0078D4?logo=microsoft)](https://www.microsoft.com/security/business/microsoft-entra-id)
 [![Microsoft Intune](https://img.shields.io/badge/Microsoft-Intune-5E5E5E?logo=microsoft)](https://www.microsoft.com/en-us/security/business/microsoft-intune)
 [![Windows](https://img.shields.io/badge/OS-Windows%2010%2F11-0078D4?logo=windows)](https://www.microsoft.com/windows)
+[![PowerShell](https://img.shields.io/badge/PowerShell-Automation-5391FE?logo=powershell)](https://learn.microsoft.com/en-us/powershell/)
 
-A hands-on Microsoft cloud administration lab demonstrating identity management, endpoint management, Windows Autopilot, device compliance and Conditional Access.
+A hands-on Microsoft cloud administration lab demonstrating identity management, endpoint management, Windows Autopilot, device compliance, Conditional Access and Microsoft Graph PowerShell automation.
 
 ## Project Overview
 
 This project documents the implementation of a Microsoft Entra ID and Microsoft Intune environment.
 
-The lab focuses on managing identities, deploying Windows devices, applying endpoint security configurations and enforcing identity-based access controls.
+The lab focuses on managing identities, deploying Windows devices, applying endpoint security configurations, enforcing identity-based access controls and automating administrative tasks using Microsoft Graph PowerShell.
 
-The goal is to demonstrate practical Microsoft cloud administration skills through real configurations, screenshots and technical documentation.
+The goal is to demonstrate practical Microsoft cloud administration skills through real configurations, screenshots, scripts and technical documentation.
 
 ## Technologies & Tools
 
@@ -23,6 +24,7 @@ The goal is to demonstrate practical Microsoft cloud administration skills throu
 | Windows Autopilot | Automated Windows provisioning |
 | Conditional Access | Identity-based access security |
 | MFA | Multi-factor authentication |
+| Microsoft Graph PowerShell | Identity and Microsoft 365 administration automation |
 | Windows 10/11 | Managed endpoint operating system |
 | GitHub | Project documentation and version control |
 
@@ -41,9 +43,10 @@ flowchart TD
     H["Microsoft Entra ID"] --> I["Conditional Access"]
     I --> J["MFA Enforcement"]
     I --> K["Bulgaria Location Restriction"]
+    I --> L["Require Compliant Device"]
 
     B -.-> H
-    G -. "Future: require compliant device" .-> I
+    G -.-> L
 ```
 
 See [Architecture Documentation](docs/architecture/architecture.md).
@@ -77,8 +80,9 @@ Implemented compliance requirements include:
 - Windows Firewall.
 - Antivirus.
 - Microsoft Defender.
+- Additional configured compliance requirements.
 
-The enrolled Windows device currently reports compliant status.
+The enrolled Windows device successfully reports compliant status.
 
 Documentation: [Compliance Policies](docs/intune/compliance-policies.md)
 
@@ -106,11 +110,27 @@ The lab demonstrates:
 - Successful Intune synchronization.
 - Microsoft Entra joined Windows device.
 - Intune compliance evaluation.
-- Identity-based Conditional Access policies.
+- Conditional Access integration with Intune device compliance.
 
-**Current limitation:** Conditional Access does not yet require Intune-compliant devices. This is identified as a future improvement.
+A Conditional Access policy requiring devices to be marked as compliant was configured and tested.
+
+Testing confirmed that access from an unmanaged/noncompliant device was blocked by the policy.
 
 Documentation: [Integration](docs/integration/entra-intune-integration.md)
+
+### 6. Microsoft Graph PowerShell Automation
+
+A collection of PowerShell scripts and command examples for Microsoft Entra ID and Microsoft 365 administration.
+
+Topics include:
+
+- Individual and bulk user creation and deletion.
+- Microsoft 365 group management.
+- License discovery and assignment.
+- Microsoft Graph PowerShell installation.
+- Authentication to a Microsoft Entra ID tenant.
+
+Documentation and scripts: [Microsoft Graph PowerShell Automation](scripts/microsoft-graph/README.md)
 
 ## Screenshots & Evidence
 
@@ -150,6 +170,22 @@ entra-id-intune-lab/
 │   └── integration/
 │
 └── scripts/
+    └── microsoft-graph/
+        ├── README.md
+        ├── user-management/
+        │   ├── interactive-bulk-create.ps1
+        │   ├── interactive-bulk-delete.ps1
+        │   ├── user-management-examples.md
+        │   └── bulk-user-management-examples.md
+        │
+        ├── group-management/
+        │   └── group-management-examples.md
+        │
+        ├── license-management/
+        │   └── license-management-examples.md
+        │
+        └── setup/
+            └── graph-installation-and-connection.md
 ```
 
 ## Skills Demonstrated
@@ -165,32 +201,18 @@ entra-id-intune-lab/
 - Configuration profile deployment.
 - Group-based policy assignment.
 - Cloud identity and endpoint integration.
+- Microsoft Graph PowerShell administration.
+- User lifecycle automation.
+- Microsoft 365 group and license management.
 - Technical documentation using GitHub.
-
-Microsoft Graph PowerShell Automation
-
-A collection of PowerShell scripts and command examples for Microsoft Entra ID and Microsoft 365 administration.
-
-Topics include:
-
-Bulk and individual user lifecycle management.
-
-Microsoft 365 group management.
-
-License assignment and management.
-
-Microsoft Graph SDK installation and authentication.
-
-Explore the Microsoft Graph PowerShell Automation directory.
 
 ## Future Improvements
 
-- Require compliant devices through Conditional Access.
-- Test access using compliant and noncompliant devices.
 - Expand Microsoft Defender security configurations.
 - Document Windows Autopilot provisioning in greater detail.
 - Explore application deployment through Intune.
-- Add PowerShell automation for endpoint administration.
+- Expand Microsoft Graph automation.
+- Add Intune device reporting and compliance export scripts.
 - Expand monitoring and reporting.
 
 ## Disclaimer

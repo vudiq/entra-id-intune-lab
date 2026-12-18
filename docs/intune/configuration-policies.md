@@ -2,17 +2,17 @@
 
 ## 1. Overview
 
-This section documents the Windows configuration profiles implemented in my Microsoft Intune lab.
+This section documents the Windows configuration profiles implemented in my Microsoft Intune lab environment.
 
-Configuration profiles allow administrators to centrally configure and manage Windows device settings.
+Configuration profiles provide centralized management of Windows settings, endpoint security and device behavior.
 
 ## 2. Objectives
 
 - Configure Windows device settings.
-- Apply centralized configuration policies.
-- Manage endpoint security settings.
-- Deploy configurations to targeted devices.
-- Monitor configuration deployment results.
+- Deploy security configurations.
+- Manage Windows Update policies.
+- Apply centralized password and security settings.
+- Monitor configuration deployment.
 
 ## 3. Environment
 
@@ -21,32 +21,55 @@ Configuration profiles allow administrators to centrally configure and manage Wi
 | Management platform | Microsoft Intune |
 | Operating system | Windows 10/11 |
 | Enrollment | Windows Autopilot |
-| Assignment | To be documented |
+| Assignment | Security group |
+| Deployment status | Successful |
 
-## 4. Implemented Configuration Profiles
+## 4. Implemented Configuration Areas
 
-Specific profiles and settings will be documented based on the actual lab configuration.
+The lab includes configuration profiles covering:
 
-## 5. Deployment Results
+| Configuration area | Purpose |
+|---|---|
+| Windows Update | Manage Windows update behavior |
+| Windows Firewall | Configure endpoint firewall settings |
+| Microsoft Defender | Manage endpoint protection settings |
+| Windows Security | Apply security-related configurations |
+| Password settings | Configure password and lock requirements |
+| Additional settings | Other configured device settings |
 
-Configuration deployment status and device results will be documented using Intune reporting.
+## 5. Deployment and Assignment
+
+Configuration profiles are assigned through a security group.
+
+The configured profiles have been successfully deployed according to the observed Intune deployment status.
 
 ## 6. Screenshots
 
-Stored in:
+Screenshots are stored in:
 
 `../../screenshots/intune/`
 
+Recommended evidence:
+
+- Configuration profile overview.
+- Windows Update settings.
+- Firewall and Defender settings.
+- Password and security settings.
+- Group assignment.
+- Deployment status.
+
 ## 7. Learning Outcomes
 
-- Configuration profile administration.
-- Windows device configuration.
-- Centralized endpoint management.
-- Policy deployment and monitoring.
+- Microsoft Intune configuration management.
+- Windows endpoint security.
+- Windows Update administration.
+- Microsoft Defender configuration.
+- Group-based policy assignment.
+- Configuration deployment monitoring.
 
 ## 8. Future Improvements
 
-- Expand Windows security configurations.
-- Document profile conflicts and deployment errors.
-- Explore Settings Catalog policies.
-- Validate configuration on additional devices.
+- Document individual policy settings.
+- Investigate configuration conflicts.
+- Expand endpoint security baselines.
+- Validate configuration on additional Windows devices.
